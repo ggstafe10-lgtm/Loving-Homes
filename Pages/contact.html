@@ -1,0 +1,790 @@
+﻿﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا - Loving Homes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="paw" width="50" height="50" patternUnits="userSpaceOnUse"><text x="25" y="25" font-size="20" text-anchor="middle" fill="rgba(255,255,255,0.05)">🐾</text></pattern></defs><rect width="100" height="100" fill="url(%23paw)"/></svg>');
+            opacity: 0.5;
+        }
+        
+        .contact-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Main Content */
+        .contact-main {
+            padding: 4rem 2rem;
+            background: var(--background);
+        }
+        
+        .contact-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        /* Contact Cards */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .contact-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+        
+        .contact-card-icon i {
+            font-size: 1.75rem;
+            color: var(--accent);
+        }
+        
+        .contact-card h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .contact-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .contact-card a {
+            color: var(--accent-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .contact-card a:hover {
+            color: var(--primary);
+        }
+        
+        /* Contact Wrapper - Two Column Layout */
+        .contact-wrapper-new {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 0;
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Info Side */
+        .contact-info-side {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 3rem;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .contact-info-side h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info-side > p {
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .info-list {
+            list-style: none;
+        }
+        
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        
+        .info-list li i {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+        
+        .info-list li .info-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-list li .info-content p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        
+        /* Form Side */
+        .contact-form-side {
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(248,250,255,0.97));
+        }
+        
+        .contact-form-side h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .contact-form-side h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group {
+            margin-bottom: 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid rgba(0,0,0,0.08);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(100, 181, 246, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+            grid-column: 1 / -1;
+        }
+        
+        .form-submit {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--text-light);
+            padding: 1.1rem 3.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(30, 58, 138, 0.45);
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 4rem 2rem;
+            background: var(--background);
+        }
+        
+        .map-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            padding: 1rem;
+        }
+        
+        .map-container iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: none;
+            border-radius: 16px;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: var(--card-bg);
+            padding: 5rem 2rem;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .faq-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .faq-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .faq-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        .faq-item {
+            background: var(--background);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .faq-item:hover {
+            border-color: var(--accent);
+        }
+        
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background: rgba(100, 181, 246, 0.1);
+        }
+        
+        .faq-question h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .faq-question h4 i {
+            color: var(--accent);
+        }
+        
+        .faq-question .toggle-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        
+        .faq-item.active .faq-question .toggle-icon {
+            transform: rotate(180deg);
+            background: var(--accent);
+            color: var(--text-dark);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+        
+        .faq-answer-content {
+            padding: 0 2rem 1.5rem 3.5rem;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .contact-wrapper-new {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info-side {
+                padding: 2.5rem;
+            }
+            
+            .contact-form-side {
+                padding: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form-side {
+                padding: 1.5rem;
+            }
+            
+            .contact-info-side {
+                padding: 2rem;
+            }
+            
+            .info-list li {
+                margin-bottom: 1.25rem;
+            }
+            
+            .faq-question {
+                padding: 1.25rem 1.5rem;
+            }
+            
+            .faq-answer-content {
+                padding: 0 1.5rem 1.25rem 2.5rem;
+            }
+            
+            .map-section iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-paw"></i>
+                 Loving Homes
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">المرافق</a></li>
+                <li><a href="packages.html">الباقات</a></li>
+                <li><a href="booking.html">الحجز</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="about.html">عن الشركة</a></li>
+                <!-- Mobile controls -->
+                <li class="header-controls-mobile" style="display: none;">
+                    <button class="text-size-btn" id="fontDecreaseMobile" aria-label="تصغير النص">A-</button>
+                    <button class="text-size-btn" id="fontIncreaseMobile" aria-label="تكبير النص">A+</button>
+                    <button class="darkmode-btn" id="darkModeBtnMobile" aria-label="الوضع الداكن"><i class="fas fa-moon"></i></button>
+                </li>
+            </ul>
+            <div class="header-controls">
+                <button class="text-size-btn" id="fontDecrease" aria-label="تصغير النص">
+                    A-
+                </button>
+                <button class="text-size-btn" id="fontIncrease" aria-label="تكبير النص">
+                    A+
+                </button>
+                <button class="darkmode-btn" id="darkModeBtn" aria-label="الوضع الداكن">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <h1>اتصل بنا</h1>
+        <p>نحن هنا للاجابة على استفساراتك ومساعدتك في أي وقت</p>
+    </section>
+
+    <!-- Main Contact Content -->
+    <section class="contact-main">
+        <div class="contact-container">
+            <!-- Contact Cards -->
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>اتصل بنا</h3>
+                    <p><a href="tel:+85276431932">+852 76431932</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>راسلنا</h3>
+                    <p><a href="mailto:waseem@lovinghomes.com">waseem@lovinghomes.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>موقعنا</h3>
+                    <p>هونج كونج</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>ساعات العمل</h3>
+                    <p>السبت - الخميس: ص - م</p>
+                </div>
+            </div>
+
+            <!-- Contact Form & Info -->
+            <div class="contact-wrapper-new">
+                <div class="contact-info-side">
+                    <h2>تواصل معنا</h2>
+                    <p>نحن هنا للاجابة على استفساراتك ومساءلتك في اختيار أفضل باقة لحيوانك الأليف. لا تتردد في التواصل معنا!</p>
+                    
+                    <ul class="info-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-content">
+                                <h4>العنوان</h4>
+                                <p>هونج كونج</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="info-content">
+                                <h4>الهاتف</h4>
+                                <p>+852 76431932</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div class="info-content">
+                                <h4>البريد الإلكتروني</h4>
+                                <p>waseem@lovinghomes.com</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div class="info-content">
+                                <h4>ساعات العمل</h4>
+                                <p>السبت - الخميس: 8 صباحاً - 8 مساءً</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form-side">
+                    <h2>أرسل لنا رسالة</h2>
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">الاسم</label>
+                                <input type="text" id="name" name="name" placeholder="أدخل اسمك" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" name="email" placeholder="أدخل بريدك الإلكتروني" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" name="phone" placeholder="أدخل رقم هاتفك">
+                            </div>
+                            <div class="form-group">
+                                <label for="package">الباقة المطلوبة</label>
+                                <select id="package" name="package">
+                                    <option value="">اختر الباقة</option>
+                                    <option value="premium">المميزة</option>
+                                    <option value="classic">الكلاسيكية</option>
+                                    <option value="daily">اليوم</option>
+                                    <option value="custom">مخصصة</option>
+                                </select>
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="message">الرسالة</label>
+                                <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-submit">
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-paper-plane"></i>
+                                إرسال الرسالة
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d236196.52551801377!2d113.82343191743684!3d22.28594298036036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3403e2eda332980f%3A0xf08ab3badbe97f18!2sHong%20Kong!5e0!3m2!1sen!2s!4v1646123456789!5m2!1sen!2s" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <div class="faq-header">
+                <h2>الأسئلة الشائعة</h2>
+                <p>إجابات على أكثر الأسئلة شيوعاً</p>
+                <div class="faq-divider"></div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4><i class="fas fa-question-circle"></i> ما هي ساعات العمل؟</h4>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>نعمل من السبت إلى الخميس من الساعة 8 صباحاً حتى 8 مساءً، والجمعة من 9 صباحاً حتى 6 مساءً. خدمة الطوارئ متاحة على مدار 24 ساعة طوال الأسبوع.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4><i class="fas fa-car"></i> هل توفرون خدمة التوصيل؟</h4>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>نعم، نحن نوفر خدمة توصيل من وإلى المكان في هونج كونج. يمكنك طلب هذه الخدمة عند الحجز填写 النموذج.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4><i class="fas fa-paw"></i> ما هي الحيوانات التي تقبلونها؟</h4>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>نقبل الكلاب والقطط والحيوانات الأليفة الأخرى. يرجى التواصل معنا للاستفسار عن أي نوع خاص من الحيوانات.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4><i class="fas fa-calendar-check"></i> كيف أحجز؟</h4>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>يمكن الحجز عبر ملء نموذج الحجز أو التواصل معنا مباشرة. سنتواصل معك خلال 24 ساعة لتأكيد الحجز وترتيب التفاصيل.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4><i class="fas fa-coins"></i> ما هي طرق الدفع المتاحة؟</h4>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>نقبل الدفع نقداً، والتحويل البنكي، وبطاقات الائتمان. يمكن ترتيب الدفع عند الوصول أو مقدماً حسب تفضيلتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Loving Homes</h4>
+                <p>أفضل راحة لأحبائك. نحن نضع راحة وحيوانك الأليف مع خدمات عالية الجودة ومرافق حديثة.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">عن الشركة</a></li>
+                    <li><a href="services.html">المرافق</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>خدماتنا</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">صالة الحلاقة</a></li>
+                    <li><a href="services.html">خدمة التوصيل</a></li>
+                    <li><a href="services.html">المسار الصحيح</a></li>
+                    <li><a href="packages.html">الباقات المميزة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>ساعات العمل</h4>
+                <p>السبت - الخميس: 8 صباحاً - 8 مساءً</p>
+                <p>الجمعة: 9 صباحاً - 6 مساءً</p>
+                <p>خدمة الطوارئ: 24/7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Loving Homes. All rights reserved</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script>
+        // FAQ Accordion
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,746 @@
+﻿﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحجز - Loving Homes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Booking Page Specific Styles */
+        .booking-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .booking-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="paw" width="50" height="50" patternUnits="userSpaceOnUse"><text x="25" y="25" font-size="20" text-anchor="middle" fill="rgba(255,255,255,0.05)">🐾</text></pattern></defs><rect width="100" height="100" fill="url(%23paw)"/></svg>');
+            opacity: 0.5;
+        }
+        
+        .booking-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .booking-hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.15);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .step-item span {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .booking-main {
+            padding: 4rem 2rem;
+            background: var(--background);
+            min-height: 60vh;
+        }
+        
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* Info Cards */
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .info-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        
+        .info-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+        
+        .info-card-icon i {
+            font-size: 1.75rem;
+            color: var(--accent);
+        }
+        
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Form Card */
+        .booking-form-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .form-card-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .form-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: var(--card-bg);
+            border-radius: 24px 24px 0 0;
+        }
+        
+        .form-card-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-card-header p {
+            color: rgba(255,255,255,0.85);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-card-body {
+            padding: 2.5rem;
+        }
+        
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: rgba(0,0,0,0.02);
+            border-radius: 16px;
+            border-right: 4px solid var(--accent);
+        }
+        
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .form-section-title i {
+            color: var(--accent);
+        }
+        
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid rgba(0,0,0,0.08);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(100, 181, 246, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            padding-top: 0.5rem;
+        }
+        
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        
+        .radio-group input[type="radio"] {
+            width: auto;
+            accent-color: var(--accent);
+            transform: scale(1.2);
+        }
+        
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: rgba(100, 181, 246, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .checkbox-group:hover {
+            background: rgba(100, 181, 246, 0.2);
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--accent);
+            transform: scale(1.3);
+        }
+        
+        .checkbox-group span {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        /* Submit Button */
+        .form-submit-section {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px dashed rgba(0,0,0,0.1);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--text-light);
+            padding: 1.25rem 4rem;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(30, 58, 138, 0.45);
+        }
+        
+        .btn-submit i {
+            font-size: 1.1rem;
+        }
+        
+        /* Contact Info Section */
+        .contact-info-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+        
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-info-item {
+            padding: 1.5rem;
+        }
+        
+        .contact-info-item i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info-item p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .booking-hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .booking-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .step-item {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+            
+            .form-card-body {
+                padding: 1.5rem;
+            }
+            
+            .form-section {
+                padding: 1.5rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-paw"></i>
+                 Loving Homes
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">المرافق</a></li>
+                <li><a href="packages.html">الباقات</a></li>
+                <li><a href="booking.html">الحجز</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="about.html">عن الشركة</a></li>
+                <!-- Mobile controls -->
+                <li class="header-controls-mobile" style="display: none;">
+                    <button class="text-size-btn" id="fontDecreaseMobile" aria-label="تصغير النص">A-</button>
+                    <button class="text-size-btn" id="fontIncreaseMobile" aria-label="تكبير النص">A+</button>
+                    <button class="darkmode-btn" id="darkModeBtnMobile" aria-label="الوضع الداكن"><i class="fas fa-moon"></i></button>
+                </li>
+            </ul>
+            <div class="header-controls">
+                <button class="text-size-btn" id="fontDecrease" aria-label="تصغير النص">
+                    A-
+                </button>
+                <button class="text-size-btn" id="fontIncrease" aria-label="تكبير النص">
+                    A+
+                </button>
+                <button class="darkmode-btn" id="darkModeBtn" aria-label="الوضع الداكن">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Booking Hero -->
+    <section class="booking-hero">
+        <h1>احجز الآن</h1>
+        <p>املأ نموذج الحجز للحصول على أفضل تجربة لرفيقك العزيز</p>
+        
+        <div class="booking-steps">
+            <div class="step-item">
+                <span class="step-number">1</span>
+                <span>املأ البيانات</span>
+            </div>
+            <div class="step-item">
+                <span class="step-number">2</span>
+                <span>اختر الباقة</span>
+            </div>
+            <div class="step-item">
+                <span class="step-number">3</span>
+                <span>تأكيد الحجز</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Booking Content -->
+    <section class="booking-main">
+        <div class="booking-container">
+            <!-- Info Cards -->
+            <div class="info-cards-grid">
+                <div class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>رعاية آمنة</h3>
+                    <p>نضمن سلامة وحماية حيوانك الأليف مع رقابة مستمرة على مدار الساعة</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>تغذية متكاملة</h3>
+                    <p>وجبات مغذية ومتوازنة حسب احتياجات حيوانك الأليف الخاص</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>رعاية صحية</h3>
+                    <p>فريق طبي متخصص للتعامل مع جميع الاحتياجات الصحية</p>
+                </div>
+            </div>
+
+            <!-- Booking Form Card -->
+            <div class="booking-form-card">
+                <div class="form-card-header">
+                    <h2>نموذج الحجز</h2>
+                    <p>نحن نتطلع لرؤية رفيقك العزيز قريباً!</p>
+                </div>
+                <div class="form-card-body">
+                    <form id="bookingForm">
+                        <!-- Pet Information -->
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <i class="fas fa-paw"></i>
+                                <span>معلومات الحيوان الأليف</span>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="petName">اسم الحيوان</label>
+                                    <input type="text" id="petName" name="petName" placeholder="أدخل اسم حيوانك الأليف" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="petType">نوع الحيوان</label>
+                                    <select id="petType" name="petType" required>
+                                        <option value="">اختر النوع</option>
+                                        <option value="dog">كلب</option>
+                                        <option value="cat">قط</option>
+                                        <option value="other">آخر</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="petBreed">السلالة</label>
+                                    <input type="text" id="petBreed" name="petBreed" placeholder="أدخل السلالة">
+                                </div>
+                                <div class="form-group">
+                                    <label for="petAge">العمر</label>
+                                    <input type="text" id="petAge" name="petAge" placeholder="مثال: 3 سنوات">
+                                </div>
+                                <div class="form-group">
+                                    <label for="petWeight">الوزن (كجم)</label>
+                                    <input type="number" id="petWeight" name="petWeight" placeholder="أدخل الوزن">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label>جنس الحيوان</label>
+                                <div class="radio-group">
+                                    <label>
+                                        <input type="radio" name="petGender" value="male" required> 
+                                        <span>ذكر</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="petGender" value="female"> 
+                                        <span>أنثى</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Owner Information -->
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <i class="fas fa-user"></i>
+                                <span>معلومات صاحب الحيوان</span>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="ownerName">الاسم</label>
+                                    <input type="text" id="ownerName" name="ownerName" placeholder="أدخل اسمك" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ownerEmail">البريد الإلكتروني</label>
+                                    <input type="email" id="ownerEmail" name="ownerEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ownerPhone">رقم الهاتف</label>
+                                    <input type="tel" id="ownerPhone" name="ownerPhone" placeholder="أدخل رقم هاتفك" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ownerAddress">العنوان</label>
+                                    <input type="text" id="ownerAddress" name="ownerAddress" placeholder="أدخل عنوانك">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Details -->
+                        <div class="form-section">
+                            <div class="form-section-title">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>تفاصيل الحجز</span>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="package">الباقة المطلوبة</label>
+                                    <select id="package" name="package" required>
+                                        <option value="">اختر الباقة</option>
+                                        <option value="premium">المميزة</option>
+                                        <option value="classic">الكلاسيكية</option>
+                                        <option value="daily">اليوم</option>
+                                        <option value="custom">مخصصة</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkIn">تاريخ وموقت الوصول</label>
+                                    <input type="datetime-local" id="checkIn" name="checkIn" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkOut">تاريخ وموقت المغادرة</label>
+                                    <input type="datetime-local" id="checkOut" name="checkOut" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="numDays">عدد الأيام</label>
+                                    <input type="number" id="numDays" name="numDays" readonly placeholder="0">
+                                </div>
+                            </div>
+                            <div class="form-grid" style="margin-top: 1rem;">
+                                <div class="form-group">
+                                    <label for="totalCost">التكلفة الإجمالية</label>
+                                    <input type="text" id="totalCost" name="totalCost" readonly placeholder="$0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="specialNotes">ملاحظات خاصة</label>
+                                    <textarea id="specialNotes" name="specialNotes" placeholder="أي متطلبات خاصة أو معلومات حول حيوانك الأليف..."></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label class="checkbox-group">
+                                    <input type="checkbox" id="pickup" name="pickup">
+                                    <span>أريد خدمة التوصيل (Pick-up & Drop-off)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="form-submit-section">
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-check-circle"></i>
+                                تأكيد الحجز
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info-section">
+        <div class="contact-info-grid">
+            <div class="contact-info-item">
+                <i class="fas fa-phone-alt"></i>
+                <h4>اتصل بنا</h4>
+                <p>+852 76431932</p>
+            </div>
+            <div class="contact-info-item">
+                <i class="fas fa-envelope"></i>
+                <h4>راسلنا</h4>
+                <p>waseem@lovinghomes.com</p>
+            </div>
+            <div class="contact-info-item">
+                <i class="fas fa-clock"></i>
+                <h4>ساعات العمل</h4>
+                <p>ص - م (السبت - الخميس)</p>
+            </div>
+            <div class="contact-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>موقعنا</h4>
+                <p>هونج كونج</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Loving Homes</h4>
+                <p>أفضل راحة لأحبائك. نحن نضع راحة وحيوانك الأليف مع خدمات عالية الجودة ومرافق حديثة.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" target="_blank" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com" target="_blank" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                    <a href="https://wa.me/852XXXXXXXX" target="_blank" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                   <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">عن الشركة</a></li>
+                <li><a href="services.html">المرافق</a></li>
+                <li><a href="packages.html">الباقات</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>خدماتنا</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">صالة الحلاقة</a></li>
+                    <li><a href="services.html">خدمة التوصيل</a></li>
+                    <li><a href="services.html">المسار الصحيح</a></li>
+                    <li><a href="packages.html">الباقات المميزة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>ساعات العمل</h4>
+                <p>السبت - الخميس: 8 صباحاً - 8 مساءً</p>
+                <p>الجمعة: 9 صباحاً - 6 مساءً</p>
+                <p>خدمة الطوارئ: 24/7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Loving Homes. All rights reserved</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkIn').setAttribute('min', today);
+            document.getElementById('checkOut').setAttribute('min', today);
+            
+            // Check for package parameter in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const package = urlParams.get('package');
+            if (package) {
+                document.getElementById('package').value = package;
+            }
+            
+            // Update checkOut min date when checkIn changes
+            document.getElementById('checkIn').addEventListener('change', function() {
+                document.getElementById('checkOut').setAttribute('min', this.value);
+            });
+        });
+    </script>
+</body>
+</html>
+
